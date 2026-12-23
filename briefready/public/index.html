@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f7fa;color:#18222f}
+  main{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+  @media(max-width:800px){main{grid-template-columns:1fr}}
+  section{background:#fff;border:1px solid #d5dce5;border-radius:6px;padding:16px;min-width:0}
+  textarea,input,select,button{font:inherit;padding:6px;box-sizing:border-box}
+  textarea{width:100%;min-height:180px}
+  button{cursor:pointer}
+  button[aria-selected="true"]{background:#18222f;color:#fff}
+  #original{white-space:pre-wrap}
+  mark.Confirmed{background:#bdebc9} mark.Unclear{background:#ffe58a}
+  .row{border-bottom:1px solid #e3e8ee;padding:8px 0}
+  .row input{width:100%} .row small{display:block;color:#526070}
+  .warn{color:#a3360b;font-weight:600}
+</style>
+</head>
+<body>
+<h1>BriefReady</h1>
+<p><strong>Draft: review before sending.</strong></p>
+<main>
+  <section>
+    <label for="request">Client request</label>
+    <textarea id="request" placeholder="Build a modern website quickly"></textarea>
+    <p><label><input type="checkbox" id="useAI"> Use AI (sends this text to Google’s Gemini API)</label></p>
+    <button id="analyse">Analyse request</button>
+    <p id="status" class="warn" role="status"></p>
+    <div id="original"></div>
+  </section>
+  <section>
+    <nav>
+      <button data-tab="findings" aria-selected="true">Findings</button>
+      <button data-tab="brief">Brief</button>
+      <button data-tab="checklist">Checklist</button>
+      <button data-tab="questions">Questions</button>
+    </nav>
+    <div id="findings">Paste a request and select Analyse request.</div>
+    <div id="brief" hidden><textarea id="briefText"></textarea><button data-copy="briefText">Copy brief</button></div>
+    <div id="checklist" hidden><textarea id="checkText"></textarea><button data-copy="checkText">Copy checklist</button></div>
+    <div id="questions" hidden></div>
+  </section>
+</main>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
