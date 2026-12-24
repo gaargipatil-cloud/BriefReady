@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id);
+﻿const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let items = [], source = "";
 
@@ -21,7 +21,7 @@ $("analyse").onclick = async () => {
       if (!res.ok) throw new Error();
       items = verify((await res.json()).items, source);
     } catch {
-      note = "AI unavailable, showing rule-based results. ";
+      note += "AI unavailable, showing rule-based results. ";
     }
   }
   items.forEach(i => (i.value = i.quote));
@@ -52,11 +52,12 @@ function render() {
 }
 
 function writeOutputs() {
-const facts = items.filter(known);
-  const traced = facts.filter(i => i.quote && source.includes(i.quote) && i.value.trim() === i.quote).length;
-  $("audit").textContent = `Audit: ${traced} of ${facts.length} brief facts match a quote; ` +
-    `${facts.length - traced} added or edited by reviewer; ${items.length - facts.length} to be confirmed.`;  
   const known = i => i.label === "Confirmed" && i.value.trim();
+  const facts = items.filter(known);
+  const traced = facts.filter(i => i.quote && source.includes(i.quote) && i.value.trim() === i.quote).length;
+  if ($("audit")) $("audit").textContent = `Audit: ${traced} of ${facts.length} brief facts match a quote; ` +
+    `${facts.length - traced} added or edited by reviewer; ${items.length - facts.length} to be confirmed.`;
+
   $("briefText").value = "PROJECT BRIEF (draft)\n\n" +
     items.map(i => `${i.category.toUpperCase()}: ${known(i) ? i.value.trim() : "To be confirmed"}`).join("\n");
   $("checkText").value = items.map(i => known(i)
@@ -97,3 +98,5 @@ document.addEventListener("click", async e => {
     $("status").textContent = "Copied.";
   }
 });
+
+$("questions").textContent = "Paste a request and select Analyse request.";

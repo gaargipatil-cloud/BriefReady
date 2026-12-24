@@ -52,4 +52,4 @@ http.createServer(async (req, res) => {
   const type = file.endsWith(".js") ? "text/javascript" : "text/html";
   res.writeHead(200, { "content-type": `${type}; charset=utf-8` });
   fs.createReadStream(path.join(__dirname, "public", file)).pipe(res);
-}).listen(3000, "127.0.0.1", () => console.log("Open http://localhost:3000"));
+}).listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("Open http://localhost:3000"));
