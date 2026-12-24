@@ -5,18 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BriefReady</title>
 <style>
-  body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f7fa;color:#18222f}
-  main{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+  :root{--ink:#1d2350;--accent:#4f46e5;--line:#dfe1f0}
+  body{font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0;padding:0 24px 32px;background:#f3f4fb;color:var(--ink)}
+  h1{margin:0 -24px 16px;padding:22px 24px;background:var(--ink);color:#fff;border-bottom:6px solid #ffd84d}
+  body>p{display:inline-block;margin:0 0 16px;padding:4px 14px;background:#fff4c2;border-radius:20px}
+  main{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start}
   @media(max-width:800px){main{grid-template-columns:1fr}}
-  section{background:#fff;border:1px solid #d5dce5;border-radius:6px;padding:16px;min-width:0}
-  textarea,input,select,button{font:inherit;padding:6px;box-sizing:border-box}
-  textarea{width:100%;min-height:180px}
-  button{cursor:pointer}
-  button[aria-selected="true"]{background:#18222f;color:#fff}
-  #original{white-space:pre-wrap}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;box-shadow:0 8px 24px #1d235014}
+  textarea,input,select,button{font:inherit;color:inherit;padding:8px 12px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:#fff}
+  textarea{width:100%;min-height:200px;margin:6px 0}
+  button{cursor:pointer;margin:2px}
+  button:hover{border-color:var(--accent)}
+  :focus-visible{outline:3px solid #a5a0ff}
+  #analyse{width:100%;margin:0;background:var(--accent);color:#fff;font-weight:600}
+  nav{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+  nav button{border-radius:20px}
+  button[aria-selected="true"]{background:var(--ink);color:#fff}
+  #original{white-space:pre-wrap;line-height:2}
+  mark{padding:2px 4px;border-radius:4px}
   mark.Confirmed{background:#bdebc9} mark.Unclear{background:#ffe58a}
-  .row{border-bottom:1px solid #e3e8ee;padding:8px 0}
-  .row input{width:100%} .row small{display:block;color:#526070}
+  .row{border-left:5px solid var(--line);background:#fafaff;border-radius:8px;padding:10px 12px;margin:10px 0;text-transform:capitalize}
+  .row:has(option:nth-child(1):checked){border-left-color:#1f9d55}
+  .row:has(option:nth-child(2):checked){border-left-color:#e6a700}
+  .row:has(option:nth-child(3):checked){border-left-color:#d64545}
+  .row input{width:100%;margin-top:6px}
+  .row small{display:block;color:#5b6085;text-transform:none}
   .warn{color:#a3360b;font-weight:600}
 </style>
 </head>
@@ -33,6 +46,7 @@
     <div id="original"></div>
   </section>
   <section>
+    <p id="audit"></p>
     <nav>
       <button data-tab="findings" aria-selected="true">Findings</button>
       <button data-tab="brief">Brief</button>
