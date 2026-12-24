@@ -13,7 +13,11 @@ $("analyse").onclick = async () => {
   items = analyseWithRules(source);
   if ($("useAI").checked) {
     try {
-      const res = await fetch("/api/analyse", { method: "POST", body: JSON.stringify({ text: source }) });
+      const masked = source
+        .replace(/\S+@\S+\.\w+/g, "[email]")
+        .replace(/https?:\/\/\S+/g, "[link]")
+        .replace(/(\+91[\s-]?)?\b\d{5}[\s-]?\d{5}\b/g, "[phone]");
+      const res = await fetch("/api/analyse", { method: "POST", body: JSON.stringify({ text: masked }) });
       if (!res.ok) throw new Error();
       items = verify((await res.json()).items, source);
     } catch {
