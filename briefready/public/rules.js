@@ -2,15 +2,14 @@ const CATEGORIES = {
   pages:            { re: /\b(pages?|home ?page|about|contact|gallery|landing)\b/i, q: "Which pages do you need?", p: "High" },
   features:         { re: /\b(login|sign ?up|payments?|chat(bot)?|admin|search|booking|cart|forms?|dashboard)\b/i, q: "Which features must be included?", p: "High" },
   content:          { re: /\b(content|text|copy|photos?|images?|logo)\b/i, q: "Who will provide the text and images?", p: "Medium" },
-  deadline:         { re: /\b(deadline|asap|quickly|soon|urgent|today|tomorrow|by \w+ \d+|\d+ (days?|weeks?|months?))\b/i, q: "What is the exact delivery date?", p: "High" },
+  deadline:         { re: /\b(deadline|jaldi|next (monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|month)|asap|quickly|soon|urgent|today|tomorrow|by \w+ \d+|\d+ (days?|weeks?|months?))\b/i, q: "What is the exact delivery date?", p: "High" },
   budget:           { re: /(₹|\$|\brs\.? ?\d|\binr\b|\bbudget\b)/i, q: "What is the budget?", p: "Medium" },
   "definition of done": { re: /\b(done when|complete when|acceptance|success criteria|sign[- ]?off)\b/i, q: "How will we agree the work is finished?", p: "High" },
   responsibilities: { re: /\b(we will|i will|you will|responsible|provided by)\b/i, q: "Who is responsible for what, and who approves?", p: "Medium" },
   constraints:      { re: /\b(must|only|modern|simple|responsive|mobile|brand|colou?rs?)\b/i, q: "Are there design references or limits to follow?", p: "Medium" },
   "tech and platform": { re: /\b(website|web ?app|android|ios|wordpress|react|hosting|domain)\b/i, q: "Any platform or hosting preference?", p: "Low" },
 };
-const VAGUE = /\b(modern|simple|quickly|quick|asap|soon|urgent|user[- ]friendly|nice|good|clean|etc|some|few)\b/i;
-
+const VAGUE = /\b(modern|jaldi|simple|quickly|quick|asap|soon|urgent|user[- ]friendly|nice|good|clean|etc|some|few)\b/i;
 function analyseWithRules(text) {
   const clauses = text.split(/(?<=[.!?;\n])|,(?!\d)/).map(s => s.trim()).filter(Boolean);
   return Object.entries(CATEGORIES).map(([category, { re }]) => {
