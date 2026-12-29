@@ -97,7 +97,7 @@ function readReply() {
   const found = coded
     ? [...reply.matchAll(/(\d)\s*([A-D])/gi)].map(m => [m[1], pack[m[1] - 1] && choices(pack[m[1] - 1])[letters.indexOf(m[2].toUpperCase())]])
     : [...reply.matchAll(/^\s*(\d)\s*[:.)-]\s*(.+)$/gm)].map(m => [m[1], m[2].trim()]);
-  proposals = found.filter(([n, a]) => pack[n - 1] && a && !/^not sure$/i.test(a))
+    proposals = found.filter(([n, a]) => pack[n - 1] && a && !/^not sure$/i.test(a) && !a.includes("?"))
     .map(([n, answer]) => ({ category: pack[n - 1], answer }));
   writeOutputs();
   $("status").textContent = proposals.length ? "Review and approve each update." : "No usable answers found.";

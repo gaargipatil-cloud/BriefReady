@@ -29,9 +29,30 @@ async function askAI(text) {
   const out = data.candidates[0].content.parts.map(p => p.text || "").join("");
   return JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
 }
-
+const hits = new Map();
+function tooMany(key, max) {
+  const now = Date.now();
+  const recent = (hits.get(key) || []).filter(t => now - t < 60000);
+  if (recent.length >= max) return true;
+  hits.set(key, [...recent, now]);
+  return false;
+}
 http.createServer(async (req, res) => {
   if (req.method === "POST" && req.url === "/api/analyse") {
+    http.createServer(async (req, res) => {
+  if (req.method === "POST" && req.url === "/api/analyse") {
+
+    // ↓ paste here
+    const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",")[0];
+    if (tooMany(ip, 5) || tooMany("all", 30)) {
+      res.writeHead(429);
+      return res.end();
+    }
+    // ↑ end
+
+    try {
+      let body = "";
+      // ...rest stays the same
     try {
       let body = "";
       for await (const chunk of req) {
