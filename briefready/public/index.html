@@ -5,41 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BriefReady</title>
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap");
-  :root{--paper:#f6f1e7;--card:#fffdf8;--ink:#1f1d1a;--muted:#6b645a;--line:#e4dccb;--accent:#b4432c}
+  @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Manrope:wght@400;600;700&display=swap");
+  :root{--deep:#0f3b34;--ivory:#f4f1ea;--card:#fffefb;--ink:#17231f;--brass:#b08d46;--line:#ded8c9;--muted:#5f6b66}
   *{box-sizing:border-box}
-  body{margin:0;padding:0 clamp(12px,4vw,48px) 48px;font:16px/1.6 Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
-  h1,h3{font-family:Fraunces,Georgia,serif}
-  h1{font-size:clamp(2rem,5vw,3rem);margin:0;padding:28px 0 0}
-  h1::after{content:"Quote the client. Name the gap.";display:block;font:400 1rem Inter,system-ui,sans-serif;color:var(--muted)}
-  body>p{display:inline-block;margin:12px 0 20px;padding:2px 12px;border:2px solid var(--accent);color:var(--accent);border-radius:4px;transform:rotate(-1deg)}
-  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  body{margin:0;padding:0 clamp(12px,4vw,56px) 48px;font:15.5px/1.6 Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+  h1,h3{font-family:"Cormorant Garamond",Georgia,serif}
+  h1{margin:0 calc(-1 * clamp(12px,4vw,56px));padding:34px clamp(12px,4vw,56px) 56px;background:radial-gradient(circle at 85% 0,#1d5c50,var(--deep) 60%);color:#fbf7ec;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.1}
+  h1::after{content:"From vague message to clear agreement";display:block;font:600 .95rem Manrope,system-ui,sans-serif;color:#dcc48d;margin-top:6px}
+  body>p{display:table;margin:-18px 0 20px;padding:6px 16px;background:var(--card);border:1px solid var(--brass);border-radius:30px;font-size:.85rem;position:relative}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:start}
   @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
-  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,24px);min-width:0;box-shadow:0 10px 30px #5a46200f}
-  section section{margin-top:20px;box-shadow:none}
-  textarea,input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:100%}
+  section{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:clamp(14px,3vw,26px);min-width:0;box-shadow:0 14px 34px #0f3b3414}
+  section section{margin-top:22px;box-shadow:none}
+  h3{font-size:1.5rem;margin:0 0 8px}
+  textarea,input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:4px;padding:9px 13px;max-width:100%}
   textarea{width:100%;min-height:180px;margin:8px 0}
-  input[type=checkbox]{accent-color:var(--accent)}
+  input[type=checkbox]{accent-color:var(--deep)}
   button{cursor:pointer;margin:3px;font-weight:600}
-  button:hover{border-color:var(--ink)}
-  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  #analyse{width:100%;margin:4px 0;padding:13px;background:var(--ink);border-color:var(--ink);color:#fff}
-  #analyse:hover{background:var(--accent)}
-  nav{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:12px}
-  nav button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;margin:0}
-  nav button[aria-selected="true"]{border-bottom-color:var(--accent);color:var(--accent)}
-  #original{white-space:pre-wrap;line-height:2.1;font-family:Georgia,serif}
-  mark{padding:2px 3px;color:inherit;background:none}
-  mark.Confirmed{background:linear-gradient(transparent 45%,#b7e4b0 45%)}
-  mark.Unclear{background:linear-gradient(transparent 45%,#ffdf6b 45%)}
-  .row{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+  button:hover{border-color:var(--deep);background:#eef4f1}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+  #analyse{width:100%;margin:6px 0;padding:14px;background:var(--deep);border-color:var(--deep);color:#fbf7ec}
+  #analyse:hover{background:#1d5c50}
+  nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--ivory);padding:4px;border-radius:6px;margin-bottom:14px}
+  nav button{flex:1;margin:0;border:0;background:none}
+  nav button[aria-selected="true"]{background:var(--deep);color:#fbf7ec}
+  #original{white-space:pre-wrap;margin-top:10px;font-family:Georgia,serif;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+  mark{color:inherit;padding:1px 3px;background:none;border-bottom:3px solid}
+  mark.Confirmed{background:#dcefe3;border-color:#2f7d5b}
+  mark.Unclear{background:#fbefcb;border-color:#c9921a}
+  .row{border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:4px;padding:13px;margin:12px 0}
   .row b{text-transform:capitalize}
-  .row:has(option:nth-child(1):checked){border-left-color:#2e8b57}
-  .row:has(option:nth-child(2):checked){border-left-color:#d99a00}
-  .row:has(option:nth-child(3):checked){border-left-color:var(--accent)}
+  .row:has(option:nth-child(1):checked){border-left-color:#2f7d5b}
+  .row:has(option:nth-child(2):checked){border-left-color:#c9921a}
+  .row:has(option:nth-child(3):checked){border-left-color:#a8432f}
   .row input{width:100%;margin-top:6px}
   .row small{display:block;color:var(--muted)}
-  .warn{color:var(--accent);font-weight:600}
+  .warn{color:#a8432f;font-weight:700}
 </style>
 </head>
 <body>
