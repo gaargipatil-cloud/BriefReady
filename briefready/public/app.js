@@ -17,7 +17,13 @@ $("analyse").onclick = async () => {
         .replace(/\S+@\S+\.\w+/g, "[email]")
         .replace(/https?:\/\/\S+/g, "[link]")
         .replace(/(\+91[\s-]?)?\b\d{5}[\s-]?\d{5}\b/g, "[phone]");
-      const res = await fetch("/api/analyse", { method: "POST", body: JSON.stringify({ text: masked }) });
+      const res = await fetch("/api/analyse", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ text: masked })
+});
       if (!res.ok) throw new Error();
       items = verify((await res.json()).items, source);
     } catch {
