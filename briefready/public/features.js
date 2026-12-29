@@ -173,3 +173,32 @@ try {
     showHistory();
   }
 } catch { $("status").textContent = "Saved work could not be loaded."; }
+const briefDownload = document.createElement("button");
+briefDownload.textContent = "Download brief";
+$("brief").append(briefDownload);
+briefDownload.onclick = () => {
+  if (!items.length) return ($("status").textContent = "Analyse a request first.");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("briefText").value], { type: "text/plain" }));
+  a.download = "brief.txt";
+  a.click();
+};
+const printArea = document.createElement("pre");
+printArea.id = "printArea";
+document.body.append(printArea);
+
+const printStyle = document.createElement("style");
+printStyle.textContent = `#printArea{display:none}
+@media print{body > *:not(#printArea){display:none!important}
+#printArea{display:block;white-space:pre-wrap;font:12pt/1.6 Georgia,serif;color:#000}
+body{background:#fff}}`;
+document.head.append(printStyle);
+
+const printButton = document.createElement("button");
+printButton.textContent = "Print brief";
+$("brief").append(printButton);
+printButton.onclick = () => {
+  if (!items.length) return ($("status").textContent = "Analyse a request first.");
+  printArea.textContent = $("briefText").value;
+  window.print();
+};
